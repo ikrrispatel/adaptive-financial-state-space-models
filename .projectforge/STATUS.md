@@ -38,3 +38,7 @@
 - M04 -> validated; evidence=uv run python -m pytest -q tests/test_estimation.py: 3 passed; Ruff clean; EM outputs finite likelihoods and PSD covariances; transition spectral radius constrained below 1; commit=pending
 - M04 -> committed; evidence=parameter estimation committed after focused validation; commit=34796fd483700c450f499f7dba801058b93f02b2
 - M04 -> verified; evidence=current HEAD matches M04 implementation commit; missing-data rejection and stability constraints reviewed; commit=34796fd483700c450f499f7dba801058b93f02b2
+- M05 -> planned; evidence=tests/test_baselines.py and tests/test_regimes.py cover strong statistical baselines, filtered probabilities, persistence, and detection latency; commit=pending
+- M05 -> in_progress; evidence=Implement classical forecasting baselines and causal Gaussian regime filtering; commit=pending
+- M05 -> implemented; evidence=none; commit=pending
+- M05 -> validated; evidence=uv run python -m pytest -q tests/test_baselines.py tests/test_regimes.py: 3 passed; causal shift detected within 15 observations in controlled synthetic sequence; commit=pending
