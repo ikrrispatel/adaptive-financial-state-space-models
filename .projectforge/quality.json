@@ -1,9 +1,22 @@
 {
-  "stage": "mvp",
-  "domain": "classify-before-implementation",
-  "complexity": "focused",
-  "acceptance_criteria": [],
-  "evidence": {},
+  "stage": "portfolio",
+  "domain": "quantitative-research-machine-learning",
+  "complexity": "flagship",
+  "acceptance_criteria": [
+    "Core Kalman/state-space invariants and edge cases pass automated tests.",
+    "Vintage-aware real FRED/ALFRED held-out evaluation is reproducible and compared with strong baselines.",
+    "Neural forecasting is causal, CPU-compatible, and explicitly not mislabeled Mamba/S4.",
+    "Probabilistic metrics, block-bootstrap uncertainty, adaptation, security, provenance, and negative results are documented.",
+    "Independent review findings are remediated or explicitly bounded before publication."
+  ],
+  "evidence": {
+    "tests": "37 passed in uv run python -m pytest -q",
+    "real_data": "reports/real-data-results.json",
+    "manifest": "reports/fred-manifest.json",
+    "review": "reports/independent-review.md",
+    "benchmark": "M11 checkpoint and reports/resume-evidence.md",
+    "security": "Gitleaks no leaks; tests/test_security.py"
+  },
   "critical_findings": [],
   "publication_approval": {"status": "pending"}
 }
