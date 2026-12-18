@@ -60,3 +60,5 @@
 - M08 -> in_progress; evidence=Implement walk-forward evaluation primitives and proper scoring/calibration metrics; commit=pending
 - M08 -> implemented; evidence=none; commit=pending
 - M08 -> validated; evidence=uv run python -m pytest -q tests/test_evaluation.py: 3 passed; chronological ordering, embargo, leakage assertions, NLL/CRPS/pinball/coverage, and reproducible block bootstrap verified; commit=pending
+- M08 -> committed; evidence=evaluation implementation committed after focused leakage and scoring tests; commit=3952aef10f3bf74bddf1c6a8c284b0ff3e6e1e58
+- M08 -> verified; evidence=current HEAD matches M08 commit; test periods remain untouched by split helpers; commit=3952aef10f3bf74bddf1c6a8c284b0ff3e6e1e58
