@@ -105,3 +105,5 @@
 - M15 -> in_progress; evidence=Harden CI workflow and execute the local equivalents of its build, static, numerical, training, reproducibility, and security gates; commit=pending
 - M15 -> implemented; evidence=CI workflow now includes locked dependencies, research extras, compileall, coverage tests, synthetic and benchmark artifacts, and Gitleaks; commit=pending
 - M15 -> validated; evidence=Local CI equivalents passed: uv lock check, Ruff, format check, compileall, 37 tests with 85% statement/70% branch coverage, synthetic CLI, benchmark smoke, Ruby YAML parse, git diff --check, and Gitleaks; commit=pending
+- M15 -> committed; evidence=CI implementation commit contains the reproducible workflow and updated project status; commit=966f16c9cbe7616eb3e707cb25f161b292c9087a
+- M15 -> verified; evidence=CI workflow passed local parser and its equivalent local quality gates; commit is current and non-empty; commit=966f16c9cbe7616eb3e707cb25f161b292c9087a
