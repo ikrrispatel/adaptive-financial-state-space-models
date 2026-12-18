@@ -111,3 +111,5 @@
 - M16 -> in_progress; evidence=Prepare release-readiness evidence from the validated repository and measured artifacts; commit=pending
 - M16 -> implemented; evidence=Release-readiness report records quality, provenance, security, license, limitations, and explicit publication checklist; commit=pending
 - M16 -> validated; evidence=Release evidence complete: local quality gate components, Gitleaks, Trivy, Semgrep, provenance manifest, held-out report, independent review, and publication checklist are recorded; commit=pending
+- M16 -> committed; evidence=Release readiness implementation commit contains the final evidence report and portfolio quality manifest; commit=7dc133a0b3624cb2fdb883684008fe37edb97677
+- M16 -> verified; evidence=Release evidence is present in the current non-empty commit; final strict validator follows immediately; commit=7dc133a0b3624cb2fdb883684008fe37edb97677
