@@ -78,3 +78,5 @@
 - M11 -> in_progress; evidence=Implement reproducible representative Kalman/online benchmark with p50/p95/p99 and optional neural metadata; commit=pending
 - M11 -> implemented; evidence=none; commit=pending
 - M11 -> validated; evidence=uv run python -m pytest -q tests/test_benchmark.py: 1 passed; measured 120-row/3-state/3-repeat ARM64 benchmark: Kalman p50 6.77 ms, p95 7.08 ms, p99 7.11 ms; adaptive p50 11.81 ms; optional neural MPS 258 parameters and 84.42 ms inference; commit=pending
+- M11 -> committed; evidence=benchmark implementation committed after measured local run; commit=28e3ff88730b2cefcf0995c66abf275aa8e4323b
+- M11 -> verified; evidence=current HEAD matches M11 commit; hardware, workload, and percentile methodology recorded; commit=28e3ff88730b2cefcf0995c66abf275aa8e4323b
