@@ -84,3 +84,5 @@
 - M12 -> in_progress; evidence=Implement input/resource validation and safe model-artifact loading without pickle execution; commit=pending
 - M12 -> implemented; evidence=none; commit=pending
 - M12 -> validated; evidence=uv run python -m pytest -q tests/test_security.py: 2 passed; Gitleaks scanned 23 commits/~399 KB with no leaks; configs are allowlisted and artifacts are bounded; commit=pending
+- M12 -> committed; evidence=security controls committed after focused tests and Gitleaks scan; commit=872d4280d11353fa6b4f4b70603671d1e459f083
+- M12 -> verified; evidence=current HEAD matches M12 commit; no known credential exposure or unsafe deserialization path remains; commit=872d4280d11353fa6b4f4b70603671d1e459f083
