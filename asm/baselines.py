@@ -27,14 +27,20 @@ def last_value(history: np.ndarray, horizon: int = 1) -> Forecast:
     if horizon <= 0:
         raise ValueError("horizon must be positive")
     variance = float(np.var(np.diff(values))) if values.size > 1 else 1.0
-    return Forecast(np.repeat(values[-1], horizon), np.repeat(max(variance, 1e-12), horizon), "last_value")
+    return Forecast(
+        np.repeat(values[-1], horizon), np.repeat(max(variance, 1e-12), horizon), "last_value"
+    )
 
 
 def historical_mean(history: np.ndarray, horizon: int = 1) -> Forecast:
     values = _finite_history(history)
     if horizon <= 0:
         raise ValueError("horizon must be positive")
-    return Forecast(np.repeat(np.mean(values), horizon), np.repeat(max(float(np.var(values)), 1e-12), horizon), "historical_mean")
+    return Forecast(
+        np.repeat(np.mean(values), horizon),
+        np.repeat(max(float(np.var(values)), 1e-12), horizon),
+        "historical_mean",
+    )
 
 
 def moving_average(history: np.ndarray, window: int = 20, horizon: int = 1) -> Forecast:
@@ -42,7 +48,7 @@ def moving_average(history: np.ndarray, window: int = 20, horizon: int = 1) -> F
     if window <= 0 or horizon <= 0:
         raise ValueError("window and horizon must be positive")
     value = float(np.mean(values[-window:]))
-    variance = max(float(np.var(np.diff(values[-min(window, values.size):]))), 1e-12)
+    variance = max(float(np.var(np.diff(values[-min(window, values.size) :]))), 1e-12)
     return Forecast(np.repeat(value, horizon), np.repeat(variance, horizon), "moving_average")
 
 
@@ -56,7 +62,9 @@ def exponential_smoothing(history: np.ndarray, alpha: float = 0.2, horizon: int 
         errors.append(float(value - level))
         level = alpha * value + (1 - alpha) * level
     variance = max(float(np.var(errors)) if errors else 1.0, 1e-12)
-    return Forecast(np.repeat(level, horizon), np.repeat(variance, horizon), "exponential_smoothing")
+    return Forecast(
+        np.repeat(level, horizon), np.repeat(variance, horizon), "exponential_smoothing"
+    )
 
 
 def ar1(history: np.ndarray, horizon: int = 1, ridge: float = 1e-8) -> Forecast:

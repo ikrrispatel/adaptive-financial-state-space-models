@@ -80,13 +80,15 @@ class NeuralStateSpace(nn.Module):
         means = []
         variances = []
         for time in range(values.shape[1]):
+            # Emit p(y_t | y_0:t-1) before consuming y_t. This makes the
+            # same-shaped target tensor a one-step-ahead forecasting target.
+            output = self.observation_head(state)
+            means.append(output[..., : self.input_dim])
+            variances.append(backend.nn.functional.softplus(output[..., self.input_dim :]) + 1e-5)
             combined = backend.cat([state, values[:, time]], dim=-1)
             candidate = backend.tanh(self.transition(combined))
             gate = self.gate(combined)
             state = gate * candidate + (1.0 - gate) * state
-            output = self.observation_head(state)
-            means.append(output[..., : self.input_dim])
-            variances.append(backend.nn.functional.softplus(output[..., self.input_dim :]) + 1e-5)
         return NeuralForecast(backend.stack(means, dim=1), backend.stack(variances, dim=1), state)
 
 

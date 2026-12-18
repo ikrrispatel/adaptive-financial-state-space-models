@@ -1,0 +1,26 @@
+[
+  {
+    "series_id": "DGS10",
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10&vintage_date=2025-12-31",
+    "retrieved_at": "2026-12-18T16:50:57.627371+00:00",
+    "raw_sha256": "a718583f84ffc6b8f48693cef691f8727bd1d08dda8720f4c886a8cacf3195a3",
+    "row_count": 16696,
+    "vintage_date": "2025-12-31"
+  },
+  {
+    "series_id": "VIXCLS",
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=VIXCLS&vintage_date=2025-12-31",
+    "retrieved_at": "2026-12-18T16:51:06.715915+00:00",
+    "raw_sha256": "1cf938b79ef9184434e5c89c4ba5c44b3786bc580325b4435ccd65bd5621ea0e",
+    "row_count": 9392,
+    "vintage_date": "2025-12-31"
+  },
+  {
+    "series_id": "DTB3",
+    "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTB3&vintage_date=2025-12-31",
+    "retrieved_at": "2026-12-18T16:51:16.928536+00:00",
+    "raw_sha256": "a3d6ee421a3a5f83a8dc694dbd4980bc179f4d372682f121d83de6fab90e19ca",
+    "row_count": 18782,
+    "vintage_date": "2025-12-31"
+  }
+]

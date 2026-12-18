@@ -64,7 +64,15 @@ def fit_em(
         likelihoods.append(filtered.log_likelihood)
         state_dim = model.state_dim
         n = values.shape[0]
-        xx = np.sum([_second_moment(mean, covariance) for mean, covariance in zip(smooth.smoothed_means[:-1], smooth.smoothed_covariances[:-1], strict=True)], axis=0)
+        xx = np.sum(
+            [
+                _second_moment(mean, covariance)
+                for mean, covariance in zip(
+                    smooth.smoothed_means[:-1], smooth.smoothed_covariances[:-1], strict=True
+                )
+            ],
+            axis=0,
+        )
         cross = np.sum(
             [
                 smooth.cross_covariances[t].T
@@ -76,16 +84,37 @@ def fit_em(
         transition = stabilize_transition(cross @ np.linalg.pinv(xx), max_transition_radius)
         process = np.zeros((state_dim, state_dim))
         for t in range(n - 1):
-            previous_second = _second_moment(smooth.smoothed_means[t], smooth.smoothed_covariances[t])
-            current_second = _second_moment(smooth.smoothed_means[t + 1], smooth.smoothed_covariances[t + 1])
-            cross_second = smooth.cross_covariances[t].T + np.outer(smooth.smoothed_means[t + 1], smooth.smoothed_means[t])
-            process += current_second - transition @ cross_second.T - cross_second @ transition.T + transition @ previous_second @ transition.T
+            previous_second = _second_moment(
+                smooth.smoothed_means[t], smooth.smoothed_covariances[t]
+            )
+            current_second = _second_moment(
+                smooth.smoothed_means[t + 1], smooth.smoothed_covariances[t + 1]
+            )
+            cross_second = smooth.cross_covariances[t].T + np.outer(
+                smooth.smoothed_means[t + 1], smooth.smoothed_means[t]
+            )
+            process += (
+                current_second
+                - transition @ cross_second.T
+                - cross_second @ transition.T
+                + transition @ previous_second @ transition.T
+            )
         process = _psd(process / (n - 1))
-        state_second = np.sum([_second_moment(mean, covariance) for mean, covariance in zip(smooth.smoothed_means, smooth.smoothed_covariances, strict=True)], axis=0)
+        state_second = np.sum(
+            [
+                _second_moment(mean, covariance)
+                for mean, covariance in zip(
+                    smooth.smoothed_means, smooth.smoothed_covariances, strict=True
+                )
+            ],
+            axis=0,
+        )
         observation = values.T @ smooth.smoothed_means @ np.linalg.pinv(state_second)
         observation_residual = np.zeros((model.observation_dim, model.observation_dim))
         for t in range(n):
-            state_second_t = _second_moment(smooth.smoothed_means[t], smooth.smoothed_covariances[t])
+            state_second_t = _second_moment(
+                smooth.smoothed_means[t], smooth.smoothed_covariances[t]
+            )
             observation_residual += (
                 np.outer(values[t], values[t])
                 - np.outer(observation @ smooth.smoothed_means[t], values[t])

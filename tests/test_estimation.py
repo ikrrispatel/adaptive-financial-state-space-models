@@ -36,8 +36,12 @@ def test_em_returns_valid_covariances_and_finite_likelihoods() -> None:
 
 def test_em_rejects_missing_values() -> None:
     model = LinearGaussianSSM(
-        transition=np.eye(1), observation=np.eye(1), process_covariance=np.eye(1),
-        observation_covariance=np.eye(1), initial_mean=np.zeros(1), initial_covariance=np.eye(1)
+        transition=np.eye(1),
+        observation=np.eye(1),
+        process_covariance=np.eye(1),
+        observation_covariance=np.eye(1),
+        initial_mean=np.zeros(1),
+        initial_covariance=np.eye(1),
     )
     with pytest.raises(ValueError, match="complete"):
         fit_em(np.array([[1.0], [np.nan], [2.0]]), model)

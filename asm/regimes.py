@@ -41,15 +41,23 @@ class GaussianRegimeFilter:
         row_sums = self.transition.sum(axis=1)
         if not np.allclose(row_sums, 1.0):
             raise ValueError("transition rows must sum to one")
-        initial = np.full(count, 1.0 / count) if initial_probabilities is None else np.asarray(initial_probabilities, dtype=float)
+        initial = (
+            np.full(count, 1.0 / count)
+            if initial_probabilities is None
+            else np.asarray(initial_probabilities, dtype=float)
+        )
         if initial.shape != (count,) or np.any(initial < 0) or not np.isclose(initial.sum(), 1.0):
             raise ValueError("initial probabilities must be a simplex")
         self.initial_probabilities = initial
         self.probabilities = initial.copy()
 
     @classmethod
-    def from_quantiles(cls, observations: np.ndarray, persistence: float = 0.97) -> GaussianRegimeFilter:
-        values = np.asarray(observations, dtype=float).reshape(-1)
+    def fit(
+        cls, training_observations: np.ndarray, persistence: float = 0.97
+    ) -> GaussianRegimeFilter:
+        """Estimate emission parameters from a training prefix only."""
+
+        values = np.asarray(training_observations, dtype=float).reshape(-1)
         values = values[np.isfinite(values)]
         if values.size < 10 or not 0.5 < persistence < 1:
             raise ValueError("at least ten observations and persistence in (0.5, 1) are required")
@@ -59,6 +67,14 @@ class GaussianRegimeFilter:
         transition = np.array([[persistence, 1 - persistence], [1 - persistence, persistence]])
         return cls(means, variances, transition)
 
+    @classmethod
+    def from_quantiles(
+        cls, training_observations: np.ndarray, persistence: float = 0.97
+    ) -> GaussianRegimeFilter:
+        """Backward-compatible alias whose input must be a training prefix."""
+
+        return cls.fit(training_observations, persistence)
+
     def reset(self) -> None:
         self.probabilities = self.initial_probabilities.copy()
 
@@ -66,11 +82,15 @@ class GaussianRegimeFilter:
         if not np.isfinite(value):
             return RegimeState(self.probabilities.copy(), int(np.argmax(self.probabilities)), 0.0)
         prior = self.probabilities @ self.transition
-        log_emission = -0.5 * (np.log(2 * pi * self.variances) + (value - self.means) ** 2 / self.variances)
+        log_emission = -0.5 * (
+            np.log(2 * pi * self.variances) + (value - self.means) ** 2 / self.variances
+        )
         log_prior = np.log(np.maximum(prior, np.finfo(float).tiny))
         normalizer = _logsumexp(log_prior + log_emission)
         self.probabilities = np.exp(log_prior + log_emission - normalizer)
-        return RegimeState(self.probabilities.copy(), int(np.argmax(self.probabilities)), float(normalizer))
+        return RegimeState(
+            self.probabilities.copy(), int(np.argmax(self.probabilities)), float(normalizer)
+        )
 
     def filter(self, observations: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         values = np.asarray(observations, dtype=float).reshape(-1)

@@ -1,0 +1,77 @@
+{
+  "data_source": "Federal Reserve Bank of St. Louis FRED",
+  "dataset_type": "real_fred",
+  "date_end": "2025-12-30",
+  "date_start": "1990-01-02",
+  "experiment_id": "fred-panel-kalman",
+  "heldout_n_observations": 3596,
+  "honesty_note": "FRED is a macro/market panel, not a survivorship-free equity universe; no economic utility or investment claim is made.",
+  "manifest": [
+    {
+      "raw_sha256": "a718583f84ffc6b8f48693cef691f8727bd1d08dda8720f4c886a8cacf3195a3",
+      "retrieved_at": "2026-12-18T16:50:57.627371+00:00",
+      "row_count": 16696,
+      "series_id": "DGS10",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DGS10&vintage_date=2025-12-31",
+      "vintage_date": "2025-12-31"
+    },
+    {
+      "raw_sha256": "1cf938b79ef9184434e5c89c4ba5c44b3786bc580325b4435ccd65bd5621ea0e",
+      "retrieved_at": "2026-12-18T16:51:06.715915+00:00",
+      "row_count": 9392,
+      "series_id": "VIXCLS",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=VIXCLS&vintage_date=2025-12-31",
+      "vintage_date": "2025-12-31"
+    },
+    {
+      "raw_sha256": "a3d6ee421a3a5f83a8dc694dbd4980bc179f4d372682f121d83de6fab90e19ca",
+      "retrieved_at": "2026-12-18T16:51:16.928536+00:00",
+      "row_count": 18782,
+      "series_id": "DTB3",
+      "url": "https://alfred.stlouisfed.org/graph/alfredgraph.csv?id=DTB3&vintage_date=2025-12-31",
+      "vintage_date": "2025-12-31"
+    }
+  ],
+  "metrics": {
+    "DGS10": {
+      "baseline_minus_kalman_block_bootstrap_95_ci": [
+        -0.06685670504294858,
+        -0.05713808885455015
+      ],
+      "baseline_minus_kalman_mae": -0.061861269890651174,
+      "kalman_mae": 0.0880308736560994,
+      "kalman_nll": 0.2668593991594832,
+      "last_value_mae": 0.026169603765448222
+    },
+    "DTB3": {
+      "baseline_minus_kalman_block_bootstrap_95_ci": [
+        -0.05223744002682759,
+        -0.044957807236063185
+      ],
+      "baseline_minus_kalman_mae": -0.04873076430118927,
+      "kalman_mae": 0.05556770886613378,
+      "kalman_nll": 0.2552679583732716,
+      "last_value_mae": 0.0068369445649445176
+    },
+    "VIXCLS": {
+      "baseline_minus_kalman_block_bootstrap_95_ci": [
+        -0.024007512490146724,
+        -0.01707316246259565
+      ],
+      "baseline_minus_kalman_mae": -0.02053642840264248,
+      "kalman_mae": 0.15530990207713494,
+      "kalman_nll": 0.3721228535990302,
+      "last_value_mae": 0.13477347367449247
+    }
+  },
+  "missing_values_before_complete_filter": 13285,
+  "n_observations": 8989,
+  "normalization": "per-series mean/std fitted only on first 60% chronological rows",
+  "raw_panel_rows_before_complete_filter": 18783,
+  "series_ids": [
+    "DGS10",
+    "VIXCLS",
+    "DTB3"
+  ],
+  "train_end_index": 5393
+}

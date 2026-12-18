@@ -52,3 +52,17 @@ def test_smoothing_is_retroactive_and_does_not_change_filter_result() -> None:
     assert smooth.smoothed_means.shape == result.filtered_means.shape
     assert smooth.cross_covariances.shape[0] == 2
     assert np.allclose(result.filtered_means[2], filter_.mean)
+
+
+def test_near_singular_covariance_remains_finite_over_long_sequence() -> None:
+    model = LinearGaussianSSM(
+        transition=np.array([[0.999999, 0.0], [0.0, 0.999998]]),
+        observation=np.eye(2),
+        process_covariance=np.eye(2) * 1e-14,
+        observation_covariance=np.eye(2) * 1e-14,
+        initial_mean=np.zeros(2),
+        initial_covariance=np.eye(2) * 1e-14,
+    )
+    result = KalmanFilter(model).filter(np.zeros((500, 2)))
+    assert np.all(np.isfinite(result.filtered_covariances))
+    assert np.min(np.linalg.eigvalsh(result.filtered_covariances)) >= 0

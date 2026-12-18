@@ -41,3 +41,10 @@ def test_block_bootstrap_is_reproducible() -> None:
     first = block_bootstrap_ci(values, block_length=5, samples=200, seed=4)
     second = block_bootstrap_ci(values, block_length=5, samples=200, seed=4)
     assert first == second
+
+
+def test_interval_coverage_masks_missing_values_consistently() -> None:
+    actual = np.array([0.0, np.nan, 2.0])
+    lower = np.array([-1.0, -1.0, np.nan])
+    upper = np.array([1.0, 1.0, 3.0])
+    assert interval_coverage(actual, lower, upper) == 1.0

@@ -26,7 +26,10 @@ class WalkForwardWindow:
 
 
 def chronological_split(
-    n_observations: int, train_fraction: float = 0.6, validation_fraction: float = 0.2, embargo: int = 0
+    n_observations: int,
+    train_fraction: float = 0.6,
+    validation_fraction: float = 0.2,
+    embargo: int = 0,
 ) -> ChronologicalSplit:
     if n_observations < 3 or not 0 < train_fraction < 1 or not 0 <= validation_fraction < 1:
         raise ValueError("invalid chronological split configuration")
@@ -50,7 +53,14 @@ def walk_forward_windows(
     windows = []
     forecast_start = train_window + embargo
     while forecast_start + horizon <= n_observations:
-        windows.append(WalkForwardWindow(forecast_start - embargo - train_window, forecast_start - embargo, forecast_start, forecast_start + horizon))
+        windows.append(
+            WalkForwardWindow(
+                forecast_start - embargo - train_window,
+                forecast_start - embargo,
+                forecast_start,
+                forecast_start + horizon,
+            )
+        )
         forecast_start += step
     if not windows:
         raise ValueError("no walk-forward windows fit the data")
@@ -85,7 +95,9 @@ def rmse(actual: np.ndarray, predicted: np.ndarray) -> float:
     return float(np.sqrt(np.mean((y - forecast) ** 2)))
 
 
-def mase(actual: np.ndarray, predicted: np.ndarray, training: np.ndarray, seasonality: int = 1) -> float:
+def mase(
+    actual: np.ndarray, predicted: np.ndarray, training: np.ndarray, seasonality: int = 1
+) -> float:
     y, forecast = _pair(actual, predicted)
     history = np.asarray(training, dtype=float).reshape(-1)
     if seasonality <= 0 or history.size <= seasonality:
@@ -99,10 +111,22 @@ def mase(actual: np.ndarray, predicted: np.ndarray, training: np.ndarray, season
 def gaussian_nll(actual: np.ndarray, mean: np.ndarray, variance: np.ndarray) -> float:
     y, forecast = _pair(actual, mean)
     variance = np.asarray(variance, dtype=float).reshape(-1)
-    if variance.shape != np.asarray(mean).reshape(-1).shape or np.any(variance <= 0):
+    if (
+        variance.shape != np.asarray(mean).reshape(-1).shape
+        or np.any(~np.isfinite(variance))
+        or np.any(variance <= 0)
+    ):
         raise ValueError("variance must be positive and match the forecast shape")
-    keep = np.isfinite(np.asarray(actual).reshape(-1)) & np.isfinite(np.asarray(mean).reshape(-1)) & np.isfinite(variance)
-    y, forecast, variance = np.asarray(actual).reshape(-1)[keep], np.asarray(mean).reshape(-1)[keep], variance[keep]
+    keep = (
+        np.isfinite(np.asarray(actual).reshape(-1))
+        & np.isfinite(np.asarray(mean).reshape(-1))
+        & np.isfinite(variance)
+    )
+    y, forecast, variance = (
+        np.asarray(actual).reshape(-1)[keep],
+        np.asarray(mean).reshape(-1)[keep],
+        variance[keep],
+    )
     return float(0.5 * np.mean(np.log(2 * np.pi * variance) + (y - forecast) ** 2 / variance))
 
 
@@ -117,10 +141,22 @@ def pinball_loss(actual: np.ndarray, predicted_quantile: np.ndarray, quantile: f
 def crps_gaussian(actual: np.ndarray, mean: np.ndarray, variance: np.ndarray) -> float:
     y, forecast = _pair(actual, mean)
     variance = np.asarray(variance, dtype=float).reshape(-1)
-    if variance.shape != np.asarray(mean).reshape(-1).shape or np.any(variance <= 0):
+    if (
+        variance.shape != np.asarray(mean).reshape(-1).shape
+        or np.any(~np.isfinite(variance))
+        or np.any(variance <= 0)
+    ):
         raise ValueError("variance must be positive and match the forecast shape")
-    keep = np.isfinite(np.asarray(actual).reshape(-1)) & np.isfinite(np.asarray(mean).reshape(-1)) & np.isfinite(variance)
-    y, forecast, variance = np.asarray(actual).reshape(-1)[keep], np.asarray(mean).reshape(-1)[keep], variance[keep]
+    keep = (
+        np.isfinite(np.asarray(actual).reshape(-1))
+        & np.isfinite(np.asarray(mean).reshape(-1))
+        & np.isfinite(variance)
+    )
+    y, forecast, variance = (
+        np.asarray(actual).reshape(-1)[keep],
+        np.asarray(mean).reshape(-1)[keep],
+        variance[keep],
+    )
     sigma = np.sqrt(variance)
     z = (y - forecast) / sigma
     phi = np.exp(-0.5 * z**2) / np.sqrt(2 * np.pi)
@@ -128,11 +164,14 @@ def crps_gaussian(actual: np.ndarray, mean: np.ndarray, variance: np.ndarray) ->
 
 
 def interval_coverage(actual: np.ndarray, lower: np.ndarray, upper: np.ndarray) -> float:
-    y, low = _pair(actual, lower)
+    y = np.asarray(actual, dtype=float).reshape(-1)
+    low = np.asarray(lower, dtype=float).reshape(-1)
     upper = np.asarray(upper, dtype=float).reshape(-1)
-    if upper.shape != np.asarray(lower).reshape(-1).shape:
+    if y.shape != low.shape or upper.shape != low.shape:
         raise ValueError("interval bounds must match")
-    keep = np.isfinite(np.asarray(actual).reshape(-1)) & np.isfinite(np.asarray(lower).reshape(-1)) & np.isfinite(upper)
+    keep = np.isfinite(y) & np.isfinite(low) & np.isfinite(upper)
+    if not keep.any():
+        raise ValueError("no finite interval observations")
     return float(np.mean((y[keep] >= low[keep]) & (y[keep] <= upper[keep])))
 
 
@@ -145,7 +184,11 @@ def interval_width(lower: np.ndarray, upper: np.ndarray) -> float:
 
 
 def block_bootstrap_ci(
-    values: np.ndarray, statistic: Callable[[np.ndarray], float] = np.mean, block_length: int = 10, samples: int = 1000, seed: int = 0
+    values: np.ndarray,
+    statistic: Callable[[np.ndarray], float] = np.mean,
+    block_length: int = 10,
+    samples: int = 1000,
+    seed: int = 0,
 ) -> tuple[float, float]:
     data = np.asarray(values, dtype=float).reshape(-1)
     if data.size == 0 or block_length <= 0 or samples <= 0:

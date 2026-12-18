@@ -18,7 +18,16 @@ def test_regime_filter_detects_causal_shift() -> None:
 
 
 def test_missing_regime_observation_preserves_probabilities() -> None:
-    filter_ = GaussianRegimeFilter.from_quantiles(np.arange(20, dtype=float))
+    filter_ = GaussianRegimeFilter.fit(np.arange(20, dtype=float))
     before = filter_.update(0.0).probabilities
     after = filter_.update(float("nan")).probabilities
     assert np.allclose(before, after)
+
+
+def test_regime_fit_is_prefix_scoped() -> None:
+    prefix = np.concatenate([np.zeros(40), np.ones(10)])
+    extended = np.concatenate([prefix, np.full(40, 100.0)])
+    first = GaussianRegimeFilter.fit(prefix)
+    second = GaussianRegimeFilter.fit(extended[:50])
+    assert np.allclose(first.means, second.means)
+    assert np.allclose(first.variances, second.variances)

@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 FRED_GRAPH_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+ALFRED_GRAPH_URL = "https://alfred.stlouisfed.org/graph/alfredgraph.csv"
 
 
 @dataclass(frozen=True)
@@ -30,6 +31,7 @@ class SeriesManifest:
     retrieved_at: str
     raw_sha256: str
     row_count: int
+    vintage_date: str | None = None
 
 
 @dataclass(frozen=True)
@@ -69,7 +71,9 @@ class FinancialPanel:
 
     def complete_rows(self) -> FinancialPanel:
         keep = ~self.missing.any(axis=1)
-        return FinancialPanel(self.dates[keep], self.values[keep], self.series_ids, self.missing[keep])
+        return FinancialPanel(
+            self.dates[keep], self.values[keep], self.series_ids, self.missing[keep]
+        )
 
 
 def _parse_value(value: str) -> float:
@@ -119,19 +123,32 @@ def align_series(series: dict[str, dict[str, float]]) -> FinancialPanel:
 
 
 def download_fred_panel(
-    series_ids: tuple[str, ...], raw_dir: Path, manifest_path: Path | None = None, timeout: float = 30.0
+    series_ids: tuple[str, ...],
+    raw_dir: Path,
+    manifest_path: Path | None = None,
+    timeout: float = 30.0,
+    vintage_date: str | None = None,
 ) -> tuple[FinancialPanel, tuple[SeriesManifest, ...]]:
     """Download selected FRED series and write raw responses only under ``raw_dir``."""
 
     if not series_ids or len(set(series_ids)) != len(series_ids):
         raise ValueError("series_ids must be non-empty and unique")
     raw_dir.mkdir(parents=True, exist_ok=True)
+    if vintage_date is not None:
+        try:
+            datetime.strptime(vintage_date, "%Y-%m-%d")
+        except ValueError as exc:
+            raise ValueError("vintage_date must use YYYY-MM-DD") from exc
     observations: dict[str, dict[str, float]] = {}
     manifests: list[SeriesManifest] = []
     for series_id in series_ids:
         if not series_id.isascii() or not series_id.isalnum() or len(series_id) > 32:
             raise ValueError(f"invalid FRED series ID: {series_id!r}")
-        url = f"{FRED_GRAPH_URL}?{urllib.parse.urlencode({'id': series_id})}"
+        base_url = ALFRED_GRAPH_URL if vintage_date else FRED_GRAPH_URL
+        query = {"id": series_id}
+        if vintage_date:
+            query["vintage_date"] = vintage_date
+        url = f"{base_url}?{urllib.parse.urlencode(query)}"
         with urllib.request.urlopen(url, timeout=timeout) as response:
             payload = response.read()
         text = payload.decode("utf-8")
@@ -146,6 +163,7 @@ def download_fred_panel(
                 retrieved_at=datetime.now(UTC).isoformat(),
                 raw_sha256=hashlib.sha256(payload).hexdigest(),
                 row_count=row_count,
+                vintage_date=vintage_date,
             )
         )
     if manifest_path is not None:

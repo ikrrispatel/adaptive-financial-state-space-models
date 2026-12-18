@@ -1,15 +1,17 @@
 # Project status
 
-- Phase: research and architecture
+- Phase: independent review remediation
 - Domain: quantitative research + machine learning
 - Complexity: flagship
-- Current objective: complete reference analysis, mathematical specification,
-  and the scope-specific milestone ledger before implementation
-- Last validation: vault validation passed; FRED DGS10 live access returned a
-  valid CSV header and observations; Python 3.15/ARM64 preflight completed
-- Open blockers: PyTorch/NumPy/SciPy are not installed in the base interpreter;
-  uv network/cache access must be used in the authorized environment
-- Next action: record M01 lifecycle and implement the research package skeleton
+- Current objective: close review findings, publish held-out real-data evidence,
+  and complete documentation/quality gates
+- Last validation: 37 tests passed; Ruff clean; Gitleaks clean; ARM64/MPS
+  benchmark measured; ALFRED 2025-12-31 vintage produced 8,989 complete rows
+  and 3,596 held-out rows
+- Open blockers: none for local release; GitHub publication still requires
+  authorized `gh` network operations and CI propagation
+- Next action: finish M13 lifecycle, write working-paper/README evidence, then
+  run final security, dependency, milestone, and publication gates
 - Repository: independent `master` repository; author identity is Krish Patel /
   ikrrispatel@gmail.com
 
@@ -86,3 +88,7 @@
 - M12 -> validated; evidence=uv run python -m pytest -q tests/test_security.py: 2 passed; Gitleaks scanned 23 commits/~399 KB with no leaks; configs are allowlisted and artifacts are bounded; commit=pending
 - M12 -> committed; evidence=security controls committed after focused tests and Gitleaks scan; commit=872d4280d11353fa6b4f4b70603671d1e459f083
 - M12 -> verified; evidence=current HEAD matches M12 commit; no known credential exposure or unsafe deserialization path remains; commit=872d4280d11353fa6b4f4b70603671d1e459f083
+- M13 -> planned; evidence=reports/independent-review.md must cover math, leakage, security, performance, licensing, and documentation with regression evidence; commit=pending
+- M13 -> in_progress; evidence=Begin independent scientific and engineering review; remediation will be committed separately; commit=pending
+- M13 -> implemented; evidence=none; commit=pending
+- M13 -> validated; evidence=uv run python -m pytest -q: 37 passed; Ruff clean; ALFRED 2025-12-31 held-out report has 3,596 rows, per-series block-bootstrap intervals, and baseline-negative findings; independent review dispositions recorded; commit=pending

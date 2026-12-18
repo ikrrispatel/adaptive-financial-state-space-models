@@ -19,12 +19,19 @@ class ShiftEvent:
 class PageHinkley:
     """One-sided Page-Hinkley monitor for a scalar causal stream."""
 
-    def __init__(self, delta: float = 0.005, threshold: float = 5.0, forgetting: float = 0.99) -> None:
-        if delta < 0 or threshold <= 0 or not 0 < forgetting <= 1:
+    def __init__(
+        self,
+        delta: float = 0.005,
+        threshold: float = 5.0,
+        forgetting: float = 0.99,
+        warmup: int = 5,
+    ) -> None:
+        if delta < 0 or threshold <= 0 or not 0 < forgetting <= 1 or warmup < 0:
             raise ValueError("invalid Page-Hinkley parameters")
         self.delta = delta
         self.threshold = threshold
         self.forgetting = forgetting
+        self.warmup = warmup
         self.reset()
 
     def reset(self) -> None:
@@ -37,7 +44,12 @@ class PageHinkley:
         if not np.isfinite(value):
             return ShiftEvent(self.count, self.cumulative - self.minimum, False)
         self.count += 1
+        if self.count == 1:
+            self.mean = value
+            return ShiftEvent(0, 0.0, False)
         self.mean = self.forgetting * self.mean + (1 - self.forgetting) * value
+        if self.count <= self.warmup:
+            return ShiftEvent(self.count - 1, 0.0, False)
         self.cumulative += value - self.mean - self.delta
         self.minimum = min(self.minimum, self.cumulative)
         statistic = self.cumulative - self.minimum
@@ -82,7 +94,9 @@ class AdaptiveKalmanFilter:
         self.process_scale = 1.0
         self.observation_scale = 1.0
         self.step_index = 0
-        self.shift_monitors = [PageHinkley(delta=0.01, threshold=8.0) for _ in range(model.observation_dim)]
+        self.shift_monitors = [
+            PageHinkley(delta=0.01, threshold=8.0) for _ in range(model.observation_dim)
+        ]
 
     def _scaled_model(self) -> LinearGaussianSSM:
         return LinearGaussianSSM(
@@ -106,7 +120,9 @@ class AdaptiveKalmanFilter:
         """Consume y_t, then adapt Q/R for the next call only."""
 
         self.filter.model = self._scaled_model()
-        mean, covariance, _log_likelihood, innovation, innovation_covariance = self.filter.step(observation)
+        mean, covariance, _log_likelihood, innovation, innovation_covariance = self.filter.step(
+            observation
+        )
         events: list[ShiftEvent] = []
         normalized_errors: list[float] = []
         for column, value in enumerate(innovation):
@@ -121,11 +137,12 @@ class AdaptiveKalmanFilter:
         if normalized_errors:
             surprise = float(np.mean(normalized_errors))
             target = np.clip(surprise, self.min_scale, self.max_scale)
-            self.observation_scale = self.forgetting * self.observation_scale + (1 - self.forgetting) * (
-                self.observation_scale + self.adaptation_rate * (target - self.observation_scale)
-            )
+            self.observation_scale = self.forgetting * self.observation_scale + (
+                1 - self.forgetting
+            ) * (self.observation_scale + self.adaptation_rate * (target - self.observation_scale))
             self.process_scale = np.clip(
-                self.forgetting * self.process_scale + (1 - self.forgetting) * (1 + 0.25 * (target - 1)),
+                self.forgetting * self.process_scale
+                + (1 - self.forgetting) * (1 + 0.25 * (target - 1)),
                 self.min_scale,
                 self.max_scale,
             )

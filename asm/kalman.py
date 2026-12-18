@@ -24,6 +24,8 @@ def _symmetrize(matrix: np.ndarray) -> np.ndarray:
 
 def _psd(matrix: np.ndarray, floor: float = 1e-10) -> np.ndarray:
     matrix = _symmetrize(np.asarray(matrix, dtype=float))
+    if not np.all(np.isfinite(matrix)):
+        raise ValueError("covariance contains non-finite values")
     eigenvalues, eigenvectors = np.linalg.eigh(matrix)
     return (eigenvectors * np.maximum(eigenvalues, floor)) @ eigenvectors.T
 
@@ -124,7 +126,9 @@ class KalmanFilter:
         self.mean, self.covariance = mean, covariance
         return mean.copy(), covariance.copy()
 
-    def update(self, observation: np.ndarray) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
+    def update(
+        self, observation: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
         value = np.asarray(observation, dtype=float).reshape(-1)
         if value.shape != (self.model.observation_dim,):
             raise ValueError("observation has the wrong shape")
@@ -154,10 +158,20 @@ class KalmanFilter:
         self.covariance = _psd(
             residual_operator @ self.covariance @ residual_operator.T + gain @ noise @ gain.T
         )
-        log_likelihood = float(-0.5 * (residual.size * log(2.0 * pi) + logdet + residual @ whitened))
-        return self.mean.copy(), self.covariance.copy(), log_likelihood, innovation, innovation_covariance
+        log_likelihood = float(
+            -0.5 * (residual.size * log(2.0 * pi) + logdet + residual @ whitened)
+        )
+        return (
+            self.mean.copy(),
+            self.covariance.copy(),
+            log_likelihood,
+            innovation,
+            innovation_covariance,
+        )
 
-    def step(self, observation: np.ndarray) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
+    def step(
+        self, observation: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray, float, np.ndarray, np.ndarray]:
         self.predict()
         return self.update(observation)
 
@@ -212,9 +226,19 @@ class KalmanFilter:
         cross = np.zeros((max(0, means.shape[0] - 1), self.model.state_dim, self.model.state_dim))
         for time in range(means.shape[0] - 2, -1, -1):
             predicted = result.predicted_covariances[time + 1]
-            smoother_gain = solve(
-                predicted, self.model.transition @ covariances[time], assume_a="pos", check_finite=False
-            ).T
+            try:
+                smoother_gain = solve(
+                    predicted,
+                    self.model.transition @ covariances[time],
+                    assume_a="pos",
+                    check_finite=False,
+                ).T
+            except np.linalg.LinAlgError:
+                smoother_gain = solve(
+                    predicted + np.eye(predicted.shape[0]) * 1e-8,
+                    self.model.transition @ covariances[time],
+                    check_finite=False,
+                ).T
             means[time] += smoother_gain @ (means[time + 1] - result.predicted_means[time + 1])
             covariances[time] = _psd(
                 covariances[time]

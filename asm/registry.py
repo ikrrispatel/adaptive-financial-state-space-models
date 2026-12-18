@@ -13,7 +13,9 @@ from typing import Any
 def fingerprint(config: dict[str, Any], dataset_fingerprint: str) -> str:
     if not dataset_fingerprint or not isinstance(config, dict):
         raise ValueError("config and dataset fingerprint are required")
-    payload = json.dumps({"config": config, "dataset": dataset_fingerprint}, sort_keys=True, separators=(",", ":"))
+    payload = json.dumps(
+        {"config": config, "dataset": dataset_fingerprint}, sort_keys=True, separators=(",", ":")
+    )
     return hashlib.sha256(payload.encode()).hexdigest()
 
 
@@ -47,9 +49,11 @@ class ExperimentRegistry:
     ) -> str:
         if not experiment_id or status not in {"completed", "failed"}:
             raise ValueError("experiment_id and status are invalid")
+        if self.get(experiment_id) is not None:
+            raise ValueError(f"experiment_id already exists: {experiment_id}")
         run_fingerprint = fingerprint(config, dataset_fingerprint)
         self.connection.execute(
-            "INSERT OR REPLACE INTO experiments VALUES (?, ?, ?, ?, ?, ?)",
+            "INSERT INTO experiments VALUES (?, ?, ?, ?, ?, ?)",
             (
                 experiment_id,
                 run_fingerprint,
