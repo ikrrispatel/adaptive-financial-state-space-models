@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adaptive-state-space"
+version = "0.1.0"
+description = "Causal adaptive state-space models for reproducible financial forecasting research"
+readme = "README.md"
+requires-python = ">=3.13,<3.16"
+license = { text = "MIT" }
+authors = [{ name = "Krish Patel", email = "ikrrispatel@gmail.com" }]
+dependencies = ["numpy>=2.2,<3", "scipy>=1.14,<2"]
+
+[project.optional-dependencies]
+research = ["pandas>=2.2,<3", "statsmodels>=0.14", "torch>=2.6"]
+dev = ["hypothesis>=6.120", "mypy>=1.15", "pytest>=8.3", "pytest-cov>=6.0", "ruff>=0.9"]
+
+[project.scripts]
+asm = "asm.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["asm"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["asm"]
+
+[tool.coverage.report]
+exclude_lines = ["if TYPE_CHECKING:", "raise NotImplementedError"]

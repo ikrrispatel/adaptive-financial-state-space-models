@@ -1,52 +1,36 @@
-# Engineering milestone plan
+# Adaptive financial state-space model milestones
 
-Complete this plan after scope classification and before implementation. The
-runtime lifecycle is `planned` -> `in_progress` -> `implemented` -> `validated`
--> `committed` -> `verified`. Select only milestones justified by this
-project's actual scope; do not create work to fill a contribution target.
+Classification: quantitative research + machine learning; flagship complexity.
+The selected milestones are independent research/engineering deliverables, not
+a contribution quota. The lifecycle is `planned` -> `in_progress` ->
+`implemented` -> `validated` -> `committed` -> `verified`.
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Architecture and specification | yes | | | | | planned | |
-| M02 | Core data structures | no | M01 | | | | not_applicable | |
-| M03 | Domain models and invariants | no | M01 | | | | not_applicable | |
-| M04 | Algorithms and analytical methods | no | M02,M03 | | | | not_applicable | |
-| M05 | Core implementation | yes | M01 | | | | planned | |
-| M06 | Persistence and migrations | no | M01 | | | | not_applicable | |
-| M07 | API contracts and schemas | no | M01 | | | | not_applicable | |
-| M08 | External integrations | no | M01 | | | | not_applicable | |
-| M09 | Error handling and observability | yes | M05 | | | | planned | |
-| M10 | Security controls and threat remediation | yes | M05 | | | | planned | |
-| M11 | Unit testing | yes | M05 | | | | planned | |
-| M12 | Integration testing | no | M05 | | | | not_applicable | |
-| M13 | Property-based testing | no | M05 | | | | not_applicable | |
-| M14 | Failure recovery and idempotency | no | M05 | | | | not_applicable | |
-| M15 | Performance optimization | no | M05 | | | | not_applicable | |
-| M16 | Reproducible benchmarking | no | M05 | | | | not_applicable | |
-| M17 | Frontend functionality | no | M05 | | | | not_applicable | |
-| M18 | Accessibility and browser validation | no | M17 | | | | not_applicable | |
-| M19 | Documentation and architecture guide | yes | M01,M05 | | | | planned | |
-| M20 | CI/CD and release automation | yes | M05,M10,M11 | | | | planned | |
-| M21 | Independent review remediation | yes | M05,M10,M11,M20 | | | | planned | |
-| M22 | Release preparation and publication evidence | yes | M21 | | | | planned | |
+| M01 | Reference research, architecture, and mathematical specification | yes |  | Required before code; records differentiation and equations. | python3 artifact existence check; validate_milestones.py . --stage mvp passed |  | validated |  |
+| M02 | Data acquisition, schema validation, and provenance | yes | M01 | Real FRED acquisition is core research infrastructure. | `pytest -q tests/test_data.py`; live acquisition smoke command with explicit network. | | planned | |
+| M03 | Linear Gaussian state-space and Kalman filter | yes | M01 | Core independently implemented algorithm. | `pytest -q tests/test_kalman.py`; scalar and multivariate reference cases. | | planned | |
+| M04 | Numerical stability and parameter estimation | yes | M03 | Joseph update, stable solves, EM/ML estimation are acceptance-critical. | `pytest -q tests/test_estimation.py`; PSD and synthetic-ground-truth checks. | | planned | |
+| M05 | Statistical baselines and causal regime detection | yes | M02,M03 | Strong baselines and filtered regimes prevent weak comparisons. | `pytest -q tests/test_baselines.py tests/test_regimes.py`; synthetic regime latency report. | | planned | |
+| M06 | Neural state-space model and reproducible training | yes | M02,M03 | Trainable PyTorch model is portfolio objective, with CPU fallback. | `pytest -q tests/test_neural.py`; deterministic tiny training run when torch is installed. | | planned | |
+| M07 | Online adaptation and distribution-shift detection | yes | M03,M05 | Adaptive state estimation and causal detectors are central research questions. | `pytest -q tests/test_adaptation.py`; controlled mean/variance shift evidence. | | planned | |
+| M08 | Leakage-resistant evaluation and probabilistic metrics | yes | M02,M04,M05,M06,M07 | Walk-forward splits, NLL, CRPS, coverage, and pinball loss. | `pytest -q tests/test_evaluation.py`; chronological split/leakage tests. | | planned | |
+| M09 | Synthetic validation and real-data experiment runner | yes | M05,M06,M07,M08 | Separates algorithmic ground truth from financial evidence. | `python -m asm.cli experiment --synthetic`; artifact manifest and result schema validation. | | planned | |
+| M10 | Experiment registry, reproducibility, and research CLI | yes | M09 | Durable configs/results and usable research interface. | `pytest -q tests/test_registry.py tests/test_cli.py`; rerun fingerprint check. | | planned | |
+| M11 | Performance benchmarking and resource reporting | yes | M03,M06,M07 | Representative throughput/latency evidence is required for trade-offs. | `python -m asm.cli benchmark`; record hardware and p50/p95/p99. | | planned | |
+| M12 | Integration, security, and dependency controls | yes | M02,M06,M10 | Safe config/artifact loading, validation, secret and dependency scans. | `pytest -q tests/test_security.py`; Gitleaks, Semgrep, Trivy filesystem scan. | | planned | |
+| M13 | Independent scientific/engineering review remediation | yes | M03,M05,M06,M07,M08,M12 | Review findings must be resolved or documented as genuine blockers. | `reports/independent-review.md`; focused regression suite. | | planned | |
+| M14 | Documentation, working paper, interview notes, and evidence | yes | M09,M10,M11,M13 | Makes methods and negative findings reproducible and explainable. | Link-check by inspection; `reports/resume-evidence.md` only from measured artifacts. | | planned | |
+| M15 | CI/CD and final quality gates | yes | M12,M13,M14 | Least-privilege automated build/test/security gates. | GitHub Actions YAML lint by parser; local project quality gate. | | planned | |
+| M16 | Release preparation and publication evidence | yes | M15 | Final hygiene, release report, and profile-sync proposal. | `validate_milestones.py --stage publication`; clean tree and release report. | | planned | |
+
+Non-applicable template rows: persistence/migrations, API contracts, frontend and
+browser validation, distributed recovery/idempotency. The project is a local
+research package with a file/SQLite registry and CLI, not a service or web app.
 
 ## Commit contract
 
-Use `scripts/milestone_checkpoint.py` for each lifecycle transition. It writes
-`.projectforge/MILESTONE_EVENTS.jsonl`, updates this ledger, and records a
-status handoff. The command never creates a Git commit: commit the validated
-implementation, then record `committed` with the actual hash immediately.
-
-Each verified row must name one coherent non-empty commit and link to focused
-validation evidence. A commit may cover multiple rows only when the changes are
-technically inseparable and independently explainable; record `shared: ...` or
-`inseparable: ...` in the final column and provide implementation paths during
-the `implemented` checkpoint. Never split trivial edits, create empty commits,
-backdate work, or commit a milestone whose required validation is absent.
-
-## Session handoff
-
-Update `.projectforge/STATUS.md` after each committed milestone with the phase,
-validation result, commit, remaining blockers, and next milestone. Update
-`.projectforge/DECISIONS.md` when the milestone changes architecture, scope,
-dependencies, or risk.
+Use `scripts/milestone_checkpoint.py` for every lifecycle transition. The
+implementation commit is recorded immediately after validation; checkpoint
+bookkeeping may be committed afterward so the event captures that exact HEAD.
+Shared commits require an explicit inseparable rationale.
