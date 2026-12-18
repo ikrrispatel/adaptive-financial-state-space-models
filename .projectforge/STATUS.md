@@ -74,3 +74,7 @@
 - M10 -> validated; evidence=uv run python -m pytest -q tests/test_registry.py tests/test_cli.py: 2 passed; SQLite round-trip, stable fingerprint, and registry-backed CLI verified; commit=pending
 - M10 -> committed; evidence=registry implementation committed after focused persistence tests; commit=008b629da330c696b9ccb6947d4cbbb1278a6031
 - M10 -> verified; evidence=current HEAD matches M10 commit; config/results are JSON-only and SQLite is local artifact state; commit=008b629da330c696b9ccb6947d4cbbb1278a6031
+- M11 -> planned; evidence=tests/test_benchmark.py covers benchmark schema and percentile ordering; CLI benchmark artifact is the performance evidence; commit=pending
+- M11 -> in_progress; evidence=Implement reproducible representative Kalman/online benchmark with p50/p95/p99 and optional neural metadata; commit=pending
+- M11 -> implemented; evidence=none; commit=pending
+- M11 -> validated; evidence=uv run python -m pytest -q tests/test_benchmark.py: 1 passed; measured 120-row/3-state/3-repeat ARM64 benchmark: Kalman p50 6.77 ms, p95 7.08 ms, p99 7.11 ms; adaptive p50 11.81 ms; optional neural MPS 258 parameters and 84.42 ms inference; commit=pending

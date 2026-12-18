@@ -21,6 +21,11 @@ def main(argv: list[str] | None = None) -> int:
     experiment.add_argument("--registry", type=Path, default=None)
     registry = subparsers.add_parser("registry", help="inspect the experiment registry")
     registry.add_argument("path", type=Path)
+    benchmark = subparsers.add_parser("benchmark", help="measure local model performance")
+    benchmark.add_argument("--output", type=Path, default=Path("artifacts/runs/benchmark.json"))
+    benchmark.add_argument("--rows", type=int, default=1000)
+    benchmark.add_argument("--state-dim", type=int, default=4)
+    benchmark.add_argument("--repeats", type=int, default=15)
     args = parser.parse_args(argv)
     if args.command == "experiment":
         if args.synthetic == args.regime:
@@ -42,6 +47,13 @@ def main(argv: list[str] | None = None) -> int:
         registry = ExperimentRegistry(args.path)
         print(json.dumps(registry.list(), indent=2, sort_keys=True))
         registry.close()
+        return 0
+    if args.command == "benchmark":
+        from .benchmark import benchmark as run_benchmark
+
+        report = run_benchmark(args.rows, args.state_dim, args.repeats)
+        write_json(report, args.output)
+        print(json.dumps(report, indent=2, sort_keys=True))
         return 0
     parser.error("unknown command")
 
