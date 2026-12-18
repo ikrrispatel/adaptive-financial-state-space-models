@@ -26,3 +26,7 @@
 - M02 -> validated; evidence=uv run python -m pytest -q tests/test_data.py: 4 passed; live FRED DGS10/VIXCLS/DTB3 acquisition: 19,034 aligned rows, manifest SHA-256 recorded outside repository; commit=pending
 - M02 -> committed; evidence=data implementation committed after focused tests and live acquisition smoke; commit=d1eff0f003a7376e886fe7691fa14ce3394cd15f
 - M02 -> verified; evidence=current HEAD at M02 implementation commit; raw-data boundary and manifest provenance reviewed; commit=d1eff0f003a7376e886fe7691fa14ce3394cd15f
+- M03 -> planned; evidence=tests/test_kalman.py covers scalar/multivariate/missing/PSD/log-likelihood acceptance; commit=pending
+- M03 -> in_progress; evidence=Implement independent linear Gaussian filter with stable solves and Joseph covariance updates; commit=pending
+- M03 -> implemented; evidence=none; commit=pending
+- M03 -> validated; evidence=uv run python -m pytest -q tests/test_kalman.py: 4 passed; Ruff clean; covariance eigenvalues non-negative within 1e-9 on 200-step partial-missing sequence; commit=pending
