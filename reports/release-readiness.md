@@ -31,8 +31,8 @@ the last-value baseline beats the Kalman model on all three held-out series.
   the publication quality manifest.
 - The first branch-triggered GitHub run exposed a shallow-checkout incompatibility
   in `gitleaks/gitleaks-action@v2`; the workflow now fetches full history so the
-  action can scan the intended commit range. The tag-triggered run had already
-  passed all workflow steps.
+  action can scan the intended commit range. The tag-triggered run (`50345720283`)
+  and corrected branch run (`50346148588`) both passed all workflow steps.
 - The independent review is recorded in
   [`reports/independent-review.md`](independent-review.md); critical and high
   findings were remediated or bounded with tests and explicit documentation.
