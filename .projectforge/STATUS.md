@@ -92,3 +92,5 @@
 - M13 -> in_progress; evidence=Begin independent scientific and engineering review; remediation will be committed separately; commit=pending
 - M13 -> implemented; evidence=none; commit=pending
 - M13 -> validated; evidence=uv run python -m pytest -q: 37 passed; Ruff clean; ALFRED 2025-12-31 held-out report has 3,596 rows, per-series block-bootstrap intervals, and baseline-negative findings; independent review dispositions recorded; commit=pending
+- M13 -> committed; evidence=review remediation committed after full regression and real-data validation; commit=1cb6bb8aa03a7677039f121ea49c94fc0037c313
+- M13 -> verified; evidence=current HEAD matches M13 remediation commit; critical/high review findings are addressed or explicitly bounded; commit=1cb6bb8aa03a7677039f121ea49c94fc0037c313
