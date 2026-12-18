@@ -44,3 +44,7 @@
 - M05 -> validated; evidence=uv run python -m pytest -q tests/test_baselines.py tests/test_regimes.py: 3 passed; causal shift detected within 15 observations in controlled synthetic sequence; commit=pending
 - M05 -> committed; evidence=baseline and regime implementation committed after focused validation; commit=754d465f8bc0c902b87c8f5d4d5985349ce96ce5
 - M05 -> verified; evidence=current HEAD matches M05 commit; forward-only probability update reviewed; commit=754d465f8bc0c902b87c8f5d4d5985349ce96ce5
+- M06 -> planned; evidence=tests/test_neural.py covers model shapes, parameter count, deterministic CPU training, and optional-dependency behavior; commit=pending
+- M06 -> in_progress; evidence=Implement compact PyTorch neural state-space model and reproducible training loop with CPU/MPS device selection; commit=pending
+- M06 -> implemented; evidence=none; commit=pending
+- M06 -> validated; evidence=uv run python -m pytest -q tests/test_neural.py: 2 passed; PyTorch 2.16.0 CPU path; deterministic repeated training histories and positive predictive variances; commit=pending
