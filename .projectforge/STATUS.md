@@ -54,3 +54,5 @@
 - M07 -> in_progress; evidence=Implement online innovation adaptation and distribution-shift monitoring without future labels; commit=pending
 - M07 -> implemented; evidence=none; commit=pending
 - M07 -> validated; evidence=uv run python -m pytest -q tests/test_adaptation.py: 3 passed; synthetic shift detection occurs only at/after index 30; missing updates preserve state; commit=pending
+- M07 -> committed; evidence=online adaptation committed after focused causal timing validation; commit=5147f9fe6937933a3e4505fa1cc371481b5a5b7e
+- M07 -> verified; evidence=current HEAD matches M07 commit; adaptation is applied only after observation consumption; commit=5147f9fe6937933a3e4505fa1cc371481b5a5b7e
