@@ -6,12 +6,11 @@ Repository: `adaptive-financial-state-space-models`
 
 ## Release decision
 
-The implementation is ready for public repository publication after the final
-strict ProjectForge milestone validator passes. The release is a research
-package, not a trading system, investment recommendation, or claim of economic
-utility. The measured real-data result is intentionally negative for the fixed
-configuration: the last-value baseline beats the Kalman model on all three
-held-out series.
+The final ProjectForge publication gate passes, so the implementation is ready
+for public repository publication. The release is a research package, not a
+trading system, investment recommendation, or claim of economic utility. The
+measured real-data result is intentionally negative for the fixed configuration:
+the last-value baseline beats the Kalman model on all three held-out series.
 
 ## Evidence checked
 
@@ -27,6 +26,9 @@ held-out series.
 - Trivy filesystem scan reported 0 vulnerabilities, secrets, and
   misconfigurations in the lockfile.
 - Semgrep Python scan ran 151 rules over 15 source files with 0 findings.
+- The complete `../../scripts/project_quality_gate.sh . --stage publication`
+  passed with `quality_gate_failures=0`, including 16/16 verified milestones and
+  the publication quality manifest.
 - The independent review is recorded in
   [`reports/independent-review.md`](independent-review.md); critical and high
   findings were remediated or bounded with tests and explicit documentation.
@@ -67,6 +69,6 @@ and the official terms before reuse.
 - [x] Independent review and remediation record
 - [x] CI, dependency lock, static checks, tests, benchmark smoke, and secret scan
 - [x] No raw data or credentials in the repository
-- [ ] Final ProjectForge publication-stage validator
+- [x] Final ProjectForge publication-stage validator and complete quality gate
 - [ ] GitHub Actions run after push
 - [ ] Public repository, release tag, and profile synchronization

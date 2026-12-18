@@ -5,10 +5,11 @@
 - Complexity: flagship
 - Current objective: complete the portfolio/publication gate with reproducible
   CI, security evidence, and an explicit release-readiness record
-- Last validation: 37 tests passed with 85% statement and 70% branch coverage;
-  Ruff, format, compileall, uv lock check, synthetic experiment, benchmark
-  smoke, YAML parse, and Gitleaks all passed; ALFRED 2025-12-31 vintage
-  produced 8,989 complete rows and 3,596 held-out rows
+- Last validation: complete ProjectForge publication gate passed with 16/16
+  verified milestones, 37 tests, Ruff, Gitleaks, Trivy, and publication
+  manifest clean; the local CI-equivalent run measured 85% statement and 70%
+  branch coverage, and the ALFRED 2025-12-31 vintage produced 8,989 complete
+  rows and 3,596 held-out rows
 - Open blockers: none for local release; GitHub publication and Actions status
   remain external release steps
 - Next action: verify M15, prepare M16 release evidence, run the strict

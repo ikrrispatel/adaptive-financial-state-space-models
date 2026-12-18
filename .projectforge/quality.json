@@ -78,7 +78,7 @@
     "ci": {
       "status": "pass",
       "evidence": [".github/workflows/ci.yml", "reports/release-readiness.md"],
-      "result": "The workflow has locked dependency, research-extra, lint, format, compile, coverage, synthetic, benchmark, artifact, and Gitleaks gates; local equivalents passed."
+      "result": "The workflow has locked dependency, research-extra, lint, format, compile, coverage, synthetic, benchmark, artifact, and Gitleaks gates; the complete ProjectForge publication gate passed locally."
     },
     "domain_validation": {
       "status": "pass",
