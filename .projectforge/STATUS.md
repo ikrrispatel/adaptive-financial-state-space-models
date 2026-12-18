@@ -72,3 +72,5 @@
 - M10 -> in_progress; evidence=Implement lightweight SQLite experiment registry and connect it to the research CLI; commit=pending
 - M10 -> implemented; evidence=none; commit=pending
 - M10 -> validated; evidence=uv run python -m pytest -q tests/test_registry.py tests/test_cli.py: 2 passed; SQLite round-trip, stable fingerprint, and registry-backed CLI verified; commit=pending
+- M10 -> committed; evidence=registry implementation committed after focused persistence tests; commit=008b629da330c696b9ccb6947d4cbbb1278a6031
+- M10 -> verified; evidence=current HEAD matches M10 commit; config/results are JSON-only and SQLite is local artifact state; commit=008b629da330c696b9ccb6947d4cbbb1278a6031
