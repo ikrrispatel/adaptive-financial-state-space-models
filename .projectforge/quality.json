@@ -1,22 +1,94 @@
 {
-  "stage": "portfolio",
+  "stage": "publication",
   "domain": "quantitative-research-machine-learning",
   "complexity": "flagship",
   "acceptance_criteria": [
-    "Core Kalman/state-space invariants and edge cases pass automated tests.",
-    "Vintage-aware real FRED/ALFRED held-out evaluation is reproducible and compared with strong baselines.",
-    "Neural forecasting is causal, CPU-compatible, and explicitly not mislabeled Mamba/S4.",
-    "Probabilistic metrics, block-bootstrap uncertainty, adaptation, security, provenance, and negative results are documented.",
-    "Independent review findings are remediated or explicitly bounded before publication."
+    {
+      "id": "numerical-state-space-core",
+      "description": "Kalman filtering, smoothing, covariance, missing-data, and stability invariants pass automated tests.",
+      "status": "pass",
+      "evidence": ["asm/kalman.py", "tests/test_kalman.py", "tests/test_estimation.py"]
+    },
+    {
+      "id": "vintage-aware-real-evaluation",
+      "description": "A vintage-aware ALFRED panel is checksum-recorded and evaluated chronologically against strong simple baselines with uncertainty intervals.",
+      "status": "pass",
+      "evidence": ["reports/fred-manifest.json", "reports/real-data-results.json", "tests/test_experiment.py"]
+    },
+    {
+      "id": "causal-neural-and-adaptation",
+      "description": "The optional neural model is causal and CPU-compatible, while adaptation and regime monitoring are covered by focused tests.",
+      "status": "pass",
+      "evidence": ["asm/neural.py", "asm/adaptation.py", "tests/test_neural.py", "tests/test_adaptation.py"]
+    },
+    {
+      "id": "probabilistic-research-evidence",
+      "description": "Probabilistic metrics, block-bootstrap uncertainty, benchmark tradeoffs, negative results, provenance, and limitations are documented.",
+      "status": "pass",
+      "evidence": ["asm/evaluation.py", "reports/real-data-results.json", "reports/resume-evidence.md", "reports/release-readiness.md"]
+    },
+    {
+      "id": "reviewed-secure-delivery",
+      "description": "Independent review findings are remediated or bounded and the release has reproducible CI and security evidence.",
+      "status": "pass",
+      "evidence": ["reports/independent-review.md", ".github/workflows/ci.yml", "reports/release-readiness.md"]
+    }
   ],
   "evidence": {
-    "tests": "37 passed in uv run python -m pytest -q",
-    "real_data": "reports/real-data-results.json",
-    "manifest": "reports/fred-manifest.json",
-    "review": "reports/independent-review.md",
-    "benchmark": "M11 checkpoint and reports/resume-evidence.md",
-    "security": "Gitleaks, Trivy, and Semgrep clean; tests/test_security.py"
+    "reference_analysis": {
+      "status": "pass",
+      "evidence": ["references/REFERENCE_ANALYSIS.md"],
+      "result": "Selected state-space, forecasting, online-learning, and regime references were reviewed with an explicit improvement matrix."
+    },
+    "license_review": {
+      "status": "pass",
+      "evidence": ["references/LICENSE_REVIEW.md", "LICENSE"],
+      "result": "Licenses, attribution requirements, source availability, and reuse boundaries are recorded; no third-party source was copied."
+    },
+    "dependencies": {
+      "status": "pass",
+      "evidence": ["pyproject.toml", "uv.lock"],
+      "result": "Runtime, research, and development dependencies are explicit and uv-lockable."
+    },
+    "tests": {
+      "status": "pass",
+      "evidence": ["tests", "reports/release-readiness.md"],
+      "result": "37 tests pass with 85% statement and 70% branch coverage in the final local CI-equivalent run."
+    },
+    "security": {
+      "status": "pass",
+      "evidence": ["tests/test_security.py", "reports/release-readiness.md"],
+      "result": "Gitleaks, Trivy, and Semgrep scans are clean; artifact and registry boundaries are tested."
+    },
+    "benchmarks": {
+      "status": "pass",
+      "evidence": ["asm/benchmark.py", ".projectforge/STATUS.md", "reports/resume-evidence.md"],
+      "result": "ARM64/MPS latency and throughput measurements record workload, host, percentiles, and limitations."
+    },
+    "review": {
+      "status": "pass",
+      "evidence": ["reports/independent-review.md"],
+      "result": "Independent review findings were remediated or explicitly bounded with tests and documentation."
+    },
+    "documentation": {
+      "status": "pass",
+      "evidence": ["README.md", "docs/ARCHITECTURE.md", "docs/WORKING_PAPER.md", "docs/INTERVIEW_NOTES.md", "reports/release-readiness.md"],
+      "result": "Architecture, usage, mathematics, reproducibility, limitations, interview notes, and release evidence are documented."
+    },
+    "ci": {
+      "status": "pass",
+      "evidence": [".github/workflows/ci.yml", "reports/release-readiness.md"],
+      "result": "The workflow has locked dependency, research-extra, lint, format, compile, coverage, synthetic, benchmark, artifact, and Gitleaks gates; local equivalents passed."
+    },
+    "domain_validation": {
+      "status": "pass",
+      "evidence": ["reports/real-data-results.json", "reports/fred-manifest.json", "docs/WORKING_PAPER.md"],
+      "result": "A genuine ALFRED macro/market panel exercises the workflow; held-out results and the baseline-winning negative finding are reported without an economic utility claim."
+    }
   },
   "critical_findings": [],
-  "publication_approval": {"status": "pending"}
+  "publication_approval": {
+    "status": "approved",
+    "record": "reports/release-readiness.md"
+  }
 }
