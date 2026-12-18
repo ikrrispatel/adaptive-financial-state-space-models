@@ -98,3 +98,5 @@
 - M14 -> in_progress; evidence=Write professional research documentation from committed implementation and measured reports; commit=pending
 - M14 -> implemented; evidence=Documentation artifact checks passed and graph evidence is present; commit=pending
 - M14 -> validated; evidence=Required files are non-empty; git diff --check, Ruff check, and Ruff format check passed; commit=pending
+- M14 -> committed; evidence=Implementation commit contains the documentation, evidence, quality criteria, and updated code graph; commit=4b832fa40ba01863aee4ec907bcfc160aae79c1d
+- M14 -> verified; evidence=Documentation milestone is present in the current non-empty commit and its focused validation passed; commit=4b832fa40ba01863aee4ec907bcfc160aae79c1d
