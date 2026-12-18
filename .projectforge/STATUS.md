@@ -18,3 +18,5 @@
 - M01 -> in_progress; evidence=Reference and architecture artifacts exist; begin specification validation; commit=pending
 - M01 -> implemented; evidence=none; commit=pending
 - M01 -> validated; evidence=python3 artifact existence check; validate_milestones.py . --stage mvp passed; commit=pending
+- M01 -> committed; evidence=implementation commit created after focused M01 validation; commit=b67d80a6bab06480cefff22e06a0cc564d0d26f1
+- M01 -> verified; evidence=current HEAD matches M01 implementation commit and reference artifacts are non-empty; commit=b67d80a6bab06480cefff22e06a0cc564d0d26f1

@@ -7,7 +7,7 @@ a contribution quota. The lifecycle is `planned` -> `in_progress` ->
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Reference research, architecture, and mathematical specification | yes |  | Required before code; records differentiation and equations. | python3 artifact existence check; validate_milestones.py . --stage mvp passed |  | validated |  |
+| M01 | Reference research, architecture, and mathematical specification | yes |  | Required before code; records differentiation and equations. | current HEAD matches M01 implementation commit and reference artifacts are non-empty | `b67d80a6bab06480cefff22e06a0cc564d0d26f1` | verified |  |
 | M02 | Data acquisition, schema validation, and provenance | yes | M01 | Real FRED acquisition is core research infrastructure. | `pytest -q tests/test_data.py`; live acquisition smoke command with explicit network. | | planned | |
 | M03 | Linear Gaussian state-space and Kalman filter | yes | M01 | Core independently implemented algorithm. | `pytest -q tests/test_kalman.py`; scalar and multivariate reference cases. | | planned | |
 | M04 | Numerical stability and parameter estimation | yes | M03 | Joseph update, stable solves, EM/ML estimation are acceptance-critical. | `pytest -q tests/test_estimation.py`; PSD and synthetic-ground-truth checks. | | planned | |
