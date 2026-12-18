@@ -62,3 +62,7 @@
 - M08 -> validated; evidence=uv run python -m pytest -q tests/test_evaluation.py: 3 passed; chronological ordering, embargo, leakage assertions, NLL/CRPS/pinball/coverage, and reproducible block bootstrap verified; commit=pending
 - M08 -> committed; evidence=evaluation implementation committed after focused leakage and scoring tests; commit=3952aef10f3bf74bddf1c6a8c284b0ff3e6e1e58
 - M08 -> verified; evidence=current HEAD matches M08 commit; test periods remain untouched by split helpers; commit=3952aef10f3bf74bddf1c6a8c284b0ff3e6e1e58
+- M09 -> planned; evidence=tests/test_synthetic.py and tests/test_experiment.py cover known-state generation, missingness, filter RMSE, artifact schema, and synthetic/real separation; commit=pending
+- M09 -> in_progress; evidence=Implement controlled synthetic generators and a reproducible experiment runner with JSON artifacts; commit=pending
+- M09 -> implemented; evidence=none; commit=pending
+- M09 -> validated; evidence=uv run python -m pytest -q tests/test_synthetic.py tests/test_experiment.py: 4 passed; CLI synthetic artifact written with explicit dataset_type and honesty note; commit=pending
