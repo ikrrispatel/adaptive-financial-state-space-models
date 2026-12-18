@@ -36,3 +36,5 @@
 - M04 -> in_progress; evidence=Implement constrained EM updates and spectral-radius stabilization on top of the validated filter; commit=pending
 - M04 -> implemented; evidence=none; commit=pending
 - M04 -> validated; evidence=uv run python -m pytest -q tests/test_estimation.py: 3 passed; Ruff clean; EM outputs finite likelihoods and PSD covariances; transition spectral radius constrained below 1; commit=pending
+- M04 -> committed; evidence=parameter estimation committed after focused validation; commit=34796fd483700c450f499f7dba801058b93f02b2
+- M04 -> verified; evidence=current HEAD matches M04 implementation commit; missing-data rejection and stability constraints reviewed; commit=34796fd483700c450f499f7dba801058b93f02b2
