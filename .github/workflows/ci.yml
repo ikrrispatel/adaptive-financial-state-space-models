@@ -15,11 +15,18 @@ jobs:
       - uses: astral-sh/setup-uv@v7
         with:
           version: "latest"
-      - run: uv sync --extra dev
+      - run: uv sync --extra dev --extra research
+      - run: uv lock --check
       - run: uv run ruff check .
       - run: uv run ruff format --check .
-      - run: uv run pytest -q
+      - run: uv run python -m compileall -q asm tests
+      - run: uv run python -m pytest -q --cov=asm --cov-branch --cov-report=term-missing
       - run: uv run python -m asm.cli experiment --synthetic --output artifacts/ci-synthetic.json
+      - run: uv run python -m asm.cli benchmark --rows 60 --state-dim 2 --repeats 2 --output artifacts/ci-benchmark.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ci-evidence
+          path: artifacts/*.json
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

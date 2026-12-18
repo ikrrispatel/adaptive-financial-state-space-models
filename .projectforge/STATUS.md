@@ -1,17 +1,18 @@
 # Project status
 
-- Phase: independent review remediation
+- Phase: final quality gates and release preparation
 - Domain: quantitative research + machine learning
 - Complexity: flagship
-- Current objective: close review findings, publish held-out real-data evidence,
-  and complete documentation/quality gates
-- Last validation: 37 tests passed; Ruff clean; Gitleaks clean; ARM64/MPS
-  benchmark measured; ALFRED 2025-12-31 vintage produced 8,989 complete rows
-  and 3,596 held-out rows
-- Open blockers: none for local release; GitHub publication still requires
-  authorized `gh` network operations and CI propagation
-- Next action: finish M13 lifecycle, write working-paper/README evidence, then
-  run final security, dependency, milestone, and publication gates
+- Current objective: complete the portfolio/publication gate with reproducible
+  CI, security evidence, and an explicit release-readiness record
+- Last validation: 37 tests passed with 85% statement and 70% branch coverage;
+  Ruff, format, compileall, uv lock check, synthetic experiment, benchmark
+  smoke, YAML parse, and Gitleaks all passed; ALFRED 2025-12-31 vintage
+  produced 8,989 complete rows and 3,596 held-out rows
+- Open blockers: none for local release; GitHub publication and Actions status
+  remain external release steps
+- Next action: verify M15, prepare M16 release evidence, run the strict
+  publication gate, then publish and synchronize the profile
 - Repository: independent `master` repository; author identity is Krish Patel /
   ikrrispatel@gmail.com
 
@@ -100,3 +101,7 @@
 - M14 -> validated; evidence=Required files are non-empty; git diff --check, Ruff check, and Ruff format check passed; commit=pending
 - M14 -> committed; evidence=Implementation commit contains the documentation, evidence, quality criteria, and updated code graph; commit=4b832fa40ba01863aee4ec907bcfc160aae79c1d
 - M14 -> verified; evidence=Documentation milestone is present in the current non-empty commit and its focused validation passed; commit=4b832fa40ba01863aee4ec907bcfc160aae79c1d
+- M15 -> planned; evidence=CI workflow must cover locked dependencies, formatting, static checks, tests, numerical smoke, lightweight training, reproducibility, and secret scanning; commit=pending
+- M15 -> in_progress; evidence=Harden CI workflow and execute the local equivalents of its build, static, numerical, training, reproducibility, and security gates; commit=pending
+- M15 -> implemented; evidence=CI workflow now includes locked dependencies, research extras, compileall, coverage tests, synthetic and benchmark artifacts, and Gitleaks; commit=pending
+- M15 -> validated; evidence=Local CI equivalents passed: uv lock check, Ruff, format check, compileall, 37 tests with 85% statement/70% branch coverage, synthetic CLI, benchmark smoke, Ruby YAML parse, git diff --check, and Gitleaks; commit=pending
