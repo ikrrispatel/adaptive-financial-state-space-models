@@ -32,3 +32,7 @@
 - M03 -> validated; evidence=uv run python -m pytest -q tests/test_kalman.py: 4 passed; Ruff clean; covariance eigenvalues non-negative within 1e-9 on 200-step partial-missing sequence; commit=pending
 - M03 -> committed; evidence=Kalman implementation committed after focused numerical validation; commit=d6bc5db5e6bd125222d8d31634d91834955832fe
 - M03 -> verified; evidence=current HEAD matches M03 commit; filter/smoother causal boundary and PSD invariants reviewed; commit=d6bc5db5e6bd125222d8d31634d91834955832fe
+- M04 -> planned; evidence=tests/test_estimation.py covers EM likelihood, covariance validity, and transition stability; commit=pending
+- M04 -> in_progress; evidence=Implement constrained EM updates and spectral-radius stabilization on top of the validated filter; commit=pending
+- M04 -> implemented; evidence=none; commit=pending
+- M04 -> validated; evidence=uv run python -m pytest -q tests/test_estimation.py: 3 passed; Ruff clean; EM outputs finite likelihoods and PSD covariances; transition spectral radius constrained below 1; commit=pending
