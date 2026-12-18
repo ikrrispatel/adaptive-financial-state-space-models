@@ -80,3 +80,7 @@
 - M11 -> validated; evidence=uv run python -m pytest -q tests/test_benchmark.py: 1 passed; measured 120-row/3-state/3-repeat ARM64 benchmark: Kalman p50 6.77 ms, p95 7.08 ms, p99 7.11 ms; adaptive p50 11.81 ms; optional neural MPS 258 parameters and 84.42 ms inference; commit=pending
 - M11 -> committed; evidence=benchmark implementation committed after measured local run; commit=28e3ff88730b2cefcf0995c66abf275aa8e4323b
 - M11 -> verified; evidence=current HEAD matches M11 commit; hardware, workload, and percentile methodology recorded; commit=28e3ff88730b2cefcf0995c66abf275aa8e4323b
+- M12 -> planned; evidence=tests/test_security.py covers bounded JSON/config validation, path containment, and safe optional torch artifact loading; commit=pending
+- M12 -> in_progress; evidence=Implement input/resource validation and safe model-artifact loading without pickle execution; commit=pending
+- M12 -> implemented; evidence=none; commit=pending
+- M12 -> validated; evidence=uv run python -m pytest -q tests/test_security.py: 2 passed; Gitleaks scanned 23 commits/~399 KB with no leaks; configs are allowlisted and artifacts are bounded; commit=pending
