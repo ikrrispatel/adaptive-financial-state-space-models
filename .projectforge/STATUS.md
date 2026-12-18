@@ -30,3 +30,5 @@
 - M03 -> in_progress; evidence=Implement independent linear Gaussian filter with stable solves and Joseph covariance updates; commit=pending
 - M03 -> implemented; evidence=none; commit=pending
 - M03 -> validated; evidence=uv run python -m pytest -q tests/test_kalman.py: 4 passed; Ruff clean; covariance eigenvalues non-negative within 1e-9 on 200-step partial-missing sequence; commit=pending
+- M03 -> committed; evidence=Kalman implementation committed after focused numerical validation; commit=d6bc5db5e6bd125222d8d31634d91834955832fe
+- M03 -> verified; evidence=current HEAD matches M03 commit; filter/smoother causal boundary and PSD invariants reviewed; commit=d6bc5db5e6bd125222d8d31634d91834955832fe
