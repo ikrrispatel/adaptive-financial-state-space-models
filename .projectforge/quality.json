@@ -15,7 +15,7 @@
     "manifest": "reports/fred-manifest.json",
     "review": "reports/independent-review.md",
     "benchmark": "M11 checkpoint and reports/resume-evidence.md",
-    "security": "Gitleaks no leaks; tests/test_security.py"
+    "security": "Gitleaks, Trivy, and Semgrep clean; tests/test_security.py"
   },
   "critical_findings": [],
   "publication_approval": {"status": "pending"}
