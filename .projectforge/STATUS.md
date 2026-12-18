@@ -48,3 +48,5 @@
 - M06 -> in_progress; evidence=Implement compact PyTorch neural state-space model and reproducible training loop with CPU/MPS device selection; commit=pending
 - M06 -> implemented; evidence=none; commit=pending
 - M06 -> validated; evidence=uv run python -m pytest -q tests/test_neural.py: 2 passed; PyTorch 2.16.0 CPU path; deterministic repeated training histories and positive predictive variances; commit=pending
+- M06 -> committed; evidence=neural implementation committed after focused CPU training validation; commit=49a6269d6019f81400abbc2a3615a67dba5d31d4
+- M06 -> verified; evidence=current HEAD matches M06 commit; model is explicitly documented as non-Mamba/non-S4; commit=49a6269d6019f81400abbc2a3615a67dba5d31d4
