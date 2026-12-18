@@ -66,3 +66,5 @@
 - M09 -> in_progress; evidence=Implement controlled synthetic generators and a reproducible experiment runner with JSON artifacts; commit=pending
 - M09 -> implemented; evidence=none; commit=pending
 - M09 -> validated; evidence=uv run python -m pytest -q tests/test_synthetic.py tests/test_experiment.py: 4 passed; CLI synthetic artifact written with explicit dataset_type and honesty note; commit=pending
+- M09 -> committed; evidence=synthetic experiment and CLI committed after reproducibility validation; commit=96e43635778aa858f761e7f03be095586e66de5f
+- M09 -> verified; evidence=current HEAD matches M09 commit; synthetic results are explicitly separated from financial evidence; commit=96e43635778aa858f761e7f03be095586e66de5f
