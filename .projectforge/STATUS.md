@@ -56,3 +56,7 @@
 - M07 -> validated; evidence=uv run python -m pytest -q tests/test_adaptation.py: 3 passed; synthetic shift detection occurs only at/after index 30; missing updates preserve state; commit=pending
 - M07 -> committed; evidence=online adaptation committed after focused causal timing validation; commit=5147f9fe6937933a3e4505fa1cc371481b5a5b7e
 - M07 -> verified; evidence=current HEAD matches M07 commit; adaptation is applied only after observation consumption; commit=5147f9fe6937933a3e4505fa1cc371481b5a5b7e
+- M08 -> planned; evidence=tests/test_evaluation.py covers chronological splits, embargo, leakage checks, NLL/CRPS/pinball/coverage, and block bootstrap; commit=pending
+- M08 -> in_progress; evidence=Implement walk-forward evaluation primitives and proper scoring/calibration metrics; commit=pending
+- M08 -> implemented; evidence=none; commit=pending
+- M08 -> validated; evidence=uv run python -m pytest -q tests/test_evaluation.py: 3 passed; chronological ordering, embargo, leakage assertions, NLL/CRPS/pinball/coverage, and reproducible block bootstrap verified; commit=pending
