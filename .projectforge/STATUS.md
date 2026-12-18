@@ -1,19 +1,20 @@
 # Project status
 
-- Phase: final quality gates and release preparation
+- Phase: published release verification
 - Domain: quantitative research + machine learning
 - Complexity: flagship
-- Current objective: complete the portfolio/publication gate with reproducible
-  CI, security evidence, and an explicit release-readiness record
+- Current objective: preserve the validated public research release and its
+  evidence; no active implementation blocker remains
 - Last validation: complete ProjectForge publication gate passed with 16/16
   verified milestones, 37 tests, Ruff, Gitleaks, Trivy, and publication
-  manifest clean; the local CI-equivalent run measured 85% statement and 70%
-  branch coverage, and the ALFRED 2025-12-31 vintage produced 8,989 complete
-  rows and 3,596 held-out rows
-- Open blockers: none for local release; GitHub publication and Actions status
-  remain external release steps
-- Next action: verify M15, prepare M16 release evidence, run the strict
-  publication gate, then publish and synchronize the profile
+  manifest clean; corrected GitHub Actions run `50346623450` passed all steps;
+  the ALFRED 2025-12-31 vintage produced 8,989 complete rows and 3,596
+  held-out rows
+- Open blockers: none. GitHub's non-blocking Node.js 20 deprecation annotation
+  applies to upstream actions; broader model/data/economic limitations remain
+  documented research scope, not release blockers
+- Next action: future maintenance only; preserve the public release, manifests,
+  negative finding, and evidence-backed profile entry
 - Repository: independent `master` repository; author identity is Krish Patel /
   ikrrispatel@gmail.com
 
