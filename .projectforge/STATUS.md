@@ -42,3 +42,5 @@
 - M05 -> in_progress; evidence=Implement classical forecasting baselines and causal Gaussian regime filtering; commit=pending
 - M05 -> implemented; evidence=none; commit=pending
 - M05 -> validated; evidence=uv run python -m pytest -q tests/test_baselines.py tests/test_regimes.py: 3 passed; causal shift detected within 15 observations in controlled synthetic sequence; commit=pending
+- M05 -> committed; evidence=baseline and regime implementation committed after focused validation; commit=754d465f8bc0c902b87c8f5d4d5985349ce96ce5
+- M05 -> verified; evidence=current HEAD matches M05 commit; forward-only probability update reviewed; commit=754d465f8bc0c902b87c8f5d4d5985349ce96ce5
