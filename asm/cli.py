@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from .experiment import run_regime_experiment, run_synthetic_experiment, write_json
+from .registry import ExperimentRegistry
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,13 +18,30 @@ def main(argv: list[str] | None = None) -> int:
     experiment.add_argument("--regime", action="store_true")
     experiment.add_argument("--seed", type=int, default=7)
     experiment.add_argument("--output", type=Path, default=Path("artifacts/runs/synthetic.json"))
+    experiment.add_argument("--registry", type=Path, default=None)
+    registry = subparsers.add_parser("registry", help="inspect the experiment registry")
+    registry.add_argument("path", type=Path)
     args = parser.parse_args(argv)
     if args.command == "experiment":
         if args.synthetic == args.regime:
             parser.error("choose exactly one of --synthetic or --regime")
         report = run_synthetic_experiment(args.seed) if args.synthetic else run_regime_experiment(args.seed)
         write_json(report, args.output)
+        if args.registry is not None:
+            registry = ExperimentRegistry(args.registry)
+            registry.record(
+                report["experiment_id"],
+                {"kind": report["dataset_type"], "seed": args.seed, "mode": "synthetic" if args.synthetic else "regime"},
+                report,
+                dataset_fingerprint=f"{report['dataset_type']}:{report['n_observations']}:{args.seed}",
+            )
+            registry.close()
         print(json.dumps(report, indent=2, sort_keys=True))
+        return 0
+    if args.command == "registry":
+        registry = ExperimentRegistry(args.path)
+        print(json.dumps(registry.list(), indent=2, sort_keys=True))
+        registry.close()
         return 0
     parser.error("unknown command")
 
