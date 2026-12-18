@@ -24,3 +24,5 @@
 - M02 -> in_progress; evidence=Begin data acquisition implementation with raw-data exclusion and manifest provenance; commit=pending
 - M02 -> implemented; evidence=none; commit=pending
 - M02 -> validated; evidence=uv run python -m pytest -q tests/test_data.py: 4 passed; live FRED DGS10/VIXCLS/DTB3 acquisition: 19,034 aligned rows, manifest SHA-256 recorded outside repository; commit=pending
+- M02 -> committed; evidence=data implementation committed after focused tests and live acquisition smoke; commit=d1eff0f003a7376e886fe7691fa14ce3394cd15f
+- M02 -> verified; evidence=current HEAD at M02 implementation commit; raw-data boundary and manifest provenance reviewed; commit=d1eff0f003a7376e886fe7691fa14ce3394cd15f
