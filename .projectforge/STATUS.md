@@ -20,3 +20,7 @@
 - M01 -> validated; evidence=python3 artifact existence check; validate_milestones.py . --stage mvp passed; commit=pending
 - M01 -> committed; evidence=implementation commit created after focused M01 validation; commit=b67d80a6bab06480cefff22e06a0cc564d0d26f1
 - M01 -> verified; evidence=current HEAD matches M01 implementation commit and reference artifacts are non-empty; commit=b67d80a6bab06480cefff22e06a0cc564d0d26f1
+- M02 -> planned; evidence=tests/test_data.py and live FRED acquisition smoke are acceptance evidence; commit=pending
+- M02 -> in_progress; evidence=Begin data acquisition implementation with raw-data exclusion and manifest provenance; commit=pending
+- M02 -> implemented; evidence=none; commit=pending
+- M02 -> validated; evidence=uv run python -m pytest -q tests/test_data.py: 4 passed; live FRED DGS10/VIXCLS/DTB3 acquisition: 19,034 aligned rows, manifest SHA-256 recorded outside repository; commit=pending

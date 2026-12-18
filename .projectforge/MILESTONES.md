@@ -8,7 +8,7 @@ a contribution quota. The lifecycle is `planned` -> `in_progress` ->
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
 | M01 | Reference research, architecture, and mathematical specification | yes |  | Required before code; records differentiation and equations. | current HEAD matches M01 implementation commit and reference artifacts are non-empty | `b67d80a6bab06480cefff22e06a0cc564d0d26f1` | verified |  |
-| M02 | Data acquisition, schema validation, and provenance | yes | M01 | Real FRED acquisition is core research infrastructure. | `pytest -q tests/test_data.py`; live acquisition smoke command with explicit network. | | planned | |
+| M02 | Data acquisition, schema validation, and provenance | yes | M01 | Real FRED acquisition is core research infrastructure. | uv run python -m pytest -q tests/test_data.py: 4 passed; live FRED DGS10/VIXCLS/DTB3 acquisition: 19,034 aligned rows, manifest SHA-256 recorded outside repository |  | validated |  |
 | M03 | Linear Gaussian state-space and Kalman filter | yes | M01 | Core independently implemented algorithm. | `pytest -q tests/test_kalman.py`; scalar and multivariate reference cases. | | planned | |
 | M04 | Numerical stability and parameter estimation | yes | M03 | Joseph update, stable solves, EM/ML estimation are acceptance-critical. | `pytest -q tests/test_estimation.py`; PSD and synthetic-ground-truth checks. | | planned | |
 | M05 | Statistical baselines and causal regime detection | yes | M02,M03 | Strong baselines and filtered regimes prevent weak comparisons. | `pytest -q tests/test_baselines.py tests/test_regimes.py`; synthetic regime latency report. | | planned | |
